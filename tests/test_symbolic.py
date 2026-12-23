@@ -58,6 +58,14 @@ def test_hermfpmul():
         actual = hermfexpr(f)*hermfexpr(g) / hermf(0)
         assert hermfexpr(prediction).equals(actual)
 
+def test_hermfpmul2():
+    for _ in range(N):
+        f, g = vrandz(randint(0, D)), vrandz(randint(0, D))
+        prediction = hermfpmul2(f, g)
+        actual = hermfexpr(f)*hermfexpr(g) * sp.root(sp.pi, 4)
+        assert hermfexpr(prediction).subs(spx, sp.sqrt(2)*spx) \
+                .equals(actual)
+
 
 #quantum mechanics
 def test_states_to_density():
@@ -105,6 +113,13 @@ def test_rho_to_g():
                    [25*sp.sqrt(10)],
                    [30*sp.sqrt(5)]])
     assert rho_to_g(rho).equals(g)
+
+def test_rho_to_g2():
+    rho = sp.Matrix(3, 3, range(9))
+    g2 = rho_to_g2(rho)
+    n = sum(rho[i, j]*hermf(i)*hermf(j) for i in range(3) for j in range(3))
+    assert hermfexpr(g2).subs(spx, sp.sqrt(2)*spx) \
+            .equals(n * sp.root(sp.pi, 4))
 
 
 

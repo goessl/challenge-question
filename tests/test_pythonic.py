@@ -2,6 +2,12 @@ from cq.pythonic import *
 from random import randint
 from fractions import Fraction
 import numpy as np
+from radicalfield import QuadraticElement235
+
+
+
+M: int = 100
+N: int = 5
 
 
 
@@ -21,36 +27,82 @@ def test_vecbasis():
 
 def test_vecpos():
     assert vecpos([+1, -2]) == (+1, -2)
+    
+    for _ in range(M):
+        v = np.random.rand(np.random.randint(0, N))
+        assert np.allclose(vecpos(v), +v)
 
 def test_vecneg():
     assert vecneg([+1, -2, +3]) == (-1, +2, -3)
+    
+    for _ in range(M):
+        v = np.random.rand(np.random.randint(0, N))
+        assert np.allclose(vecneg(v), -v)
 
 def test_vecadd():
     assert vecadd([1, 2, 3], (4, 5)) == (5, 7, 3)
+    
+    for _ in range(M):
+        v, w = np.random.rand(2, np.random.randint(0, N))
+        assert np.allclose(vecadd(v, w), v+w)
 
 def test_vecsub():
     assert vecsub([1, 2, 3], (4, 5)) == (-3, -3, 3)
+    
+    for _ in range(M):
+        v, w = np.random.rand(2, np.random.randint(0, N))
+        assert np.allclose(vecsub(v, w), v-w)
 
 def test_vecmul():
     assert vecmul([1, 2, 3], 2) == (2, 4, 6)
+    
+    for _ in range(M):
+        v, a = np.random.rand(np.random.randint(0, N)), np.random.rand()
+        assert np.allclose(vecmul(v, a), v*a)
 
 def test_vecrmul():
     assert vecrmul(2, [1, 2, 3]) == (2, 4, 6)
+    
+    for _ in range(M):
+        a, v = np.random.rand(), np.random.rand(np.random.randint(0, N))
+        assert np.allclose(vecrmul(a, v), a*v)
 
 def test_vectruediv():
     assert vectruediv([2, 4, 6], 2) == (1, 2, 3)
+    
+    for _ in range(M):
+        v, a = np.random.rand(np.random.randint(0, N)), np.random.rand()
+        assert np.allclose(vectruediv(v, a), v/a)
 
 def test_vecfloordiv():
     assert vecfloordiv([3, 4, 7], 2) == (1, 2, 3)
+    
+    for _ in range(M):
+        v = np.random.randint(-100, +100, np.random.randint(0, N))
+        a = np.random.randint(-100, +100)
+        assert np.allclose(vecfloordiv(v, a), v//a)
 
 def test_vecmod():
     assert vecmod([3, 4, 7], 2) == (1, 0, 1)
+    
+    for _ in range(M):
+        v = np.random.randint(-100, +100, np.random.randint(0, N))
+        a = np.random.randint(-100, +100)
+        assert np.allclose(vecmod(v, a), v%a)
 
 def test_vecdot():
     assert vecdot([1, 2, 3], [4, 5, 6]) == 32
+    
+    for _ in range(M):
+        v, w = np.random.rand(2, np.random.randint(0, N))
+        assert np.isclose(vecdot(v, w), v@w)
 
 def test_vecabsq():
     assert vecabsq([1, 2, 3]) == 14
+    
+    for _ in range(M):
+        v = np.random.rand(np.random.randint(0, N))
+        assert np.isclose(vecabsq(v), v@v)
 
 
 def test_vrandz():
@@ -73,3 +125,19 @@ def test_rand_ortho_pair():
         
         assert vecabsq(v) != 0 and vecabsq(w) != 0
         assert vecdot(v, w) == 0
+
+
+
+#qe235ker
+def test_decompose():
+    A = np.array([QuadraticElement235(+1, +2, +3, +5, +6, +10, +15, +30), QuadraticElement235(-1, -2, -3, -5, -6, -10, -15, -30)])
+    assert np.array_equal(decompose(A), np.array([
+            +1, -1, +2, -2, +3, -3, +5, -5, +6, -6, +10, -10, +15, -15, +30, -30
+    ]))
+
+def test_recompose():
+    A = np.array([+1, -1, +2, -2, +3, -3, +5, -5, +6, -6, +10, -10, +15, -15, +30, -30])
+    assert np.array_equal(recompose(A), np.array([
+            QuadraticElement235(+1, +2, +3, +5, +6, +10, +15, +30),
+            QuadraticElement235(-1, -2, -3, -5, -6, -10, -15, -30)])
+    )

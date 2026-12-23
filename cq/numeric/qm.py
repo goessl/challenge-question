@@ -4,12 +4,12 @@
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
-from .hermf import hermfpmul_coeffs
+from .hermf import hermfpmul_coeffs, hermfpmul2_coeffs
 
 
 
 __all__ = (
-    'states_to_density', 'T_matrix', 'rho_to_T', 'rho_to_g'
+    'states_to_density', 'T_matrix', 'rho_to_T', 'rho_to_g', 'rho_to_g2'
 )
 
 
@@ -151,6 +151,7 @@ def rho_to_g(rho: ArrayLike) -> NDArray:
     See also
     --------
     - [`hermfpmul`][cq.numeric.hermf.hermfpmul]
+    - [`rho_to_g2`][cq.numeric.qm.rho_to_g2]
     - [`cq.symbolic.rho_to_g`][cq.symbolic.qm.rho_to_g]
     """
     rho = np.asarray(rho)
@@ -164,3 +165,41 @@ def rho_to_g(rho: ArrayLike) -> NDArray:
             indices, coefficients = hermfpmul_coeffs(i, j)
             g[..., indices] += rho[..., i, j, np.newaxis] * coefficients
     return g
+
+def rho_to_g2(rho: ArrayLike) -> NDArray:
+    r"""Return $\vec{g}_2$ for density matrix $\rho$.
+    
+    $$
+        \vec{g}_2 \qquad n(x)=\frac{1}{\sqrt[4]{\pi}}\sum_j(\vec{g}_2)_jh_j(\sqrt{2}x)
+    $$
+    
+    More stable for higher degrees than `rho_to_g`.
+    
+    Parameters
+    ----------
+    rho
+        Density matrix as a 2D array
+        or multiple density matrices stacked in a 3D array.
+    
+    Returns
+    -------
+    :
+        Coefficient vector(s).
+    
+    See also
+    --------
+    - [`hermfpmul2`][cq.numeric.hermf.hermfpmul2]
+    - [`rho_to_g`][cq.numeric.qm.rho_to_g]
+    - [`cq.symbolic.rho_to_g2`][cq.symbolic.qm.rho_to_g2]
+    """
+    rho = np.asarray(rho)
+    if rho.ndim not in {2, 3}:
+        raise ValueError('rho must be two or three dimensional')
+    
+    g2 = np.zeros(rho.shape[:-2]+(rho.shape[-2]+rho.shape[-1]-1,),
+            dtype=np.result_type(rho.dtype, np.float64))
+    for i in range(rho.shape[-2]):
+        for j in range(rho.shape[-1]):
+            indices, coefficients = hermfpmul2_coeffs(i, j)
+            g2[..., indices] += rho[..., i, j, np.newaxis] * coefficients
+    return g2

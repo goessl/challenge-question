@@ -9,11 +9,7 @@ $$
 The full-space kinetic energy:
 
 $$
-    \text{tr}\,\hat{T} = \text{tr}\,\frac{1}{4}\begin{pmatrix}
-                1 &         0 & -\sqrt{2} \\
-                0 &         3 &         0 \\
-        -\sqrt{2} &         0 &         5
-    \end{pmatrix} = \frac{9}{4}
+    \text{tr}\,\hat{T} = \frac{3+2(0+1+2)}{4} = \frac{9}{4}
 $$
 
 The orthonormal complement (here the [polynomial part representation](../products/oh_look_a_polynomial.md) becomes useful):

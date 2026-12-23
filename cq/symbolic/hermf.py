@@ -12,7 +12,7 @@ from ..pythonic.vectors import vecabsq
 
 
 __all__ = (
-    'hermf', 'hermfexpr', 'hermfder', 'hermfkin', 'hermfpmul'
+    'hermf', 'hermfexpr', 'hermfder', 'hermfkin', 'hermfpmul', 'hermfpmul2'
 )
 
 
@@ -186,6 +186,7 @@ def hermfpmul(f: Sequence, g: Sequence) -> Matrix:
     
     See also
     --------
+    - [`hermfpmul2`][cq.symbolic.hermf.hermfpmul2]
     - [`numeric.hermfpmul`][cq.numeric.hermf.hermfpmul]
     """
     r = zeros(max(len(f)+len(g)-1, 0), 1)
@@ -196,4 +197,67 @@ def hermfpmul(f: Sequence, g: Sequence) -> Matrix:
                         * factorial(k)*comb(i, k)*comb(j, k) \
                         * sqrt(Rational(factorial(i+j-2*k),
                                              (factorial(i)*factorial(j))))
+    return r
+
+def hermfpmul2(f: Sequence, g: Sequence) -> Matrix:
+    r"""Return the scaled pseudo product of two Hermite function series.
+    
+    $$
+        m \qquad f(x)g(x)=\frac{1}{\sqrt[4]{\pi}}\sum_jm_jh_j(\sqrt{2}x)
+    $$
+    
+    Parameters
+    ----------
+    f, g
+        Hermite function series.
+    
+    Returns
+    -------
+    :
+        Scaled pseudo product.
+    
+    Notes
+    -----
+    $$
+        \begin{aligned}
+            &h_i(x)h_j(x) &&\mid h_j(x)=\frac{e^{-\frac{x^2}{2}}}{\sqrt{2^jj!\sqrt{\pi}}}H_j(x) \\
+            &= \frac{e^{-x^2}}{\sqrt{2^{i+j}i!j!\pi}}H_i(x)H_j(x) \\
+            &\qquad\mid H_i(x)H_j(x)=\frac{1}{\sqrt{2}^{i+j}}\sum_{k=0}^{\lfloor\frac{i+j}{2}\rfloor}\frac{(-1)^ki!j!}{k!(i+j-2k)!}b_{ijk}H_{i+j-2k}(\sqrt{2}x), \ b_{ijk}=\sum_{l=0}^{\min\{i,j,k\}}(-4)^l\binom{k}{l}\binom{i+j-2l}{i-l} \\
+            &= \frac{e^{-x^2}}{2^{i+j}\sqrt{i!j!\pi}}\sum_{k=0}^{\lfloor\frac{i+j}{2}\rfloor}\frac{(-1)^ki!j!}{k!(i+j-2k)!}b_{ijk}H_{i+j-2k}(\sqrt{2}x) &&\mid h_j(\sqrt{2}x)=\frac{e^{-x^2}}{\sqrt{2^jj!\sqrt{\pi}}}H_j(\sqrt{2}x) \\
+            &= \frac{1}{\sqrt[4]{\pi}}\sum_{k=0}^{\lfloor\frac{i+j}{2}\rfloor}\frac{(-1)^k}{2^kk!}\sqrt{\frac{i!j!}{2^{i+j}(i+j-2k)!}}\,b_{ijk}h_{i+j-2k}(\sqrt{2}x)
+        \end{aligned}
+    $$
+    
+    Reference implementation
+    
+    ```python
+    def hermfpmul2(f: Sequence, g: Sequence) -> list:
+        r = [0] * (len(f)+len(g)-1)
+        for i, fi in enumerate(f):
+            for j, gj in enumerate(g):
+                for k in range((i+j)//2+1):
+                    b = sum((-4)**l * comb(k, l)*comb(i+j-2*l, i-l)
+                            for l in range(min(i, j, k)+1))
+                    r[i+j-2*k] += fi * gj \
+                            * (-1)**k * b / (2**k*factorial(k)) \
+                            * sqrt(factorial(i)*factorial(j) \
+                            / (2**(i+j)*factorial(i+j-2*k)))
+        return r
+    ```
+    
+    See also
+    --------
+    - [`hermfpmul`][cq.symbolic.hermf.hermfpmul]
+    - [`numeric.hermfpmul2`][cq.numeric.hermf.hermfpmul2]
+    """
+    r = zeros(max(len(f)+len(g)-1, 0), 1)
+    for i, fi in enumerate(f):
+        for j, gj in enumerate(g):
+            for k in range((i+j)//2+1):
+                b = sum((-4)**l * comb(k, l)*comb(i+j-2*l, i-l)
+                        for l in range(min(i, j, k)+1))
+                r[i+j-2*k] += fi * gj \
+                        * (-1)**k * Rational(b, 2**k*factorial(k)) \
+                        * sqrt(Rational(factorial(i)*factorial(j),
+                                        2**(i+j)*factorial(i+j-2*k)))
     return r

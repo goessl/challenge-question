@@ -4,12 +4,12 @@
 
 from sympy import S, sqrt, Rational, Matrix, zeros, Expr
 from ..pythonic.vectors import vecbasis
-from .hermf import hermfpmul
+from .hermf import hermfpmul, hermfpmul2
 
 
 
 __all__ = (
-    'states_to_density', 'T_matrix', 'rho_to_T', 'rho_to_g'
+    'states_to_density', 'T_matrix', 'rho_to_T', 'rho_to_g', 'rho_to_g2'
 )
 
 
@@ -140,6 +140,7 @@ def rho_to_g(rho: Matrix) -> Matrix:
     See also
     --------
     - [`hermfpmul`][cq.symbolic.hermf.hermfpmul]
+    - [`rho_to_g2`][cq.symbolic.qm.rho_to_g2]
     - [`cq.numeric.rho_to_g`][cq.numeric.qm.rho_to_g]
     """
     g = zeros(rho.shape[0]+rho.shape[1]-1, 1)
@@ -149,3 +150,34 @@ def rho_to_g(rho: Matrix) -> Matrix:
             hihj = hermfpmul(hi, hj)
             g[:hihj.shape[0], 0] += rho[i, j] * hihj
     return g
+
+def rho_to_g2(rho: Matrix) -> Matrix:
+    r"""Return $\vec{g}_2$ for density matrix $\rho$.
+    
+    $$
+        \vec{g}_2 \qquad n(x)=\frac{1}{\sqrt[4]{\pi}}\sum_j(\vec{g}_2)_jh_j(\sqrt{2}x)
+    $$
+    
+    Parameters
+    ----------
+    rho
+        Density matrix.
+    
+    Returns
+    -------
+    :
+        Coefficient vector.
+    
+    See also
+    --------
+    - [`hermfpmul2`][cq.symbolic.hermf.hermfpmul2]
+    - [`rho_to_g`][cq.symbolic.qm.rho_to_g]
+    - [`cq.numeric.rho_to_g2`][cq.numeric.qm.rho_to_g2]
+    """
+    g2 = zeros(rho.shape[0]+rho.shape[1]-1, 1)
+    for i in range(rho.shape[0]):
+        for j in range(rho.shape[1]):
+            hi, hj = vecbasis(i), vecbasis(j)
+            hihj = hermfpmul2(hi, hj)
+            g2[:hihj.shape[0], 0] += rho[i, j] * hihj
+    return g2

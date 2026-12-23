@@ -57,7 +57,11 @@ markdown_extensions:
       generic: true
   - pymdownx.details
   - pymdownx.highlight
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist:
       custom_checkbox: true
 
@@ -71,18 +75,32 @@ nav:
   - challenge.md
   - immediate_deductions.md
   - single_particle.md
-  - Any Wavefunctions:
-    - any_wavefunctions/approach.md
-    - any_wavefunctions/whole_solution_set.md
-    - any_wavefunctions/explicit_construction.md
-    - any_wavefunctions/counter_example.md
-    - any_wavefunctions/discussion.md
-    - any_wavefunctions/schroedinger.md
+  - Preimage:
+    - preimage/squiggly_definitions.md
+    - preimage/squiggly_relations.md
+    - preimage/single_particle_again.md
+    - Density:
+      - preimage/density/preimage.md
+      - preimage/density/kinetic_energy.md
+    - Orthonormality:
+      - preimage/orthonormality/preimage.md
+    - Density & Orthonormality:
+      - preimage/density_and_orthonormality/preimage.md
+      - preimage/density_and_orthonormality/explicit_construction.md
+      - preimage/density_and_orthonormality/kinetic_energy.md
+      - preimage/density_and_orthonormality/non_uniqueness.md
+      - preimage/density_and_orthonormality/closed_curves.md
+    - Schrödinger:
+      - preimage/schroedinger/preimage.md
+      - preimage/schroedinger/ground_state.md
+    - preimage/discussion.md
   - Going Vectorial:
     - going_vectorial/choosing_a_basis.md
     - Products:
       - going_vectorial/products/oh_look_a_polynomial.md
       - going_vectorial/products/series_representation_where_there_shouldnt_be_one.md
+      - going_vectorial/products/even_better_product.md
+      - going_vectorial/products/fitting_a_density.md
     - going_vectorial/roadmap.md
     - going_vectorial/degree_0.md
     - Degree 1:
@@ -95,13 +113,20 @@ nav:
       - going_vectorial/degree_3/some_algebra.md
       - going_vectorial/degree_3/actually_degree_2_again_first.md
       - going_vectorial/degree_3/degree_3_-_almost_all_solutions.md
+    - Any Degree:
+      - going_vectorial/any_degree/one_complex_orbital.md
+      - going_vectorial/any_degree/root_flipping.md
+      - going_vectorial/any_degree/kinetic_energy.md
+      - going_vectorial/any_degree/pauli_test.md
+      - going_vectorial/any_degree/algorithm.md
+      - going_vectorial/any_degree/splitting.md
+      - going_vectorial/any_degree/implicit_polynomials.md
+      - going_vectorial/any_degree/discussion.md
   - conventions.md
   - further_readings.md
+  - mathematics_and_quantum_mechanics_basics.md
   - Package `cq`:
     - cq: cq/cq.md
     - cq.pythonic: cq/pythonic.md
     - cq.numeric: cq/numeric.md
     - cq.symbolic: cq/symbolic.md
-  - Complex Versions:
-    - complex/single_particle.md
-    - complex/whole_solution_set.md

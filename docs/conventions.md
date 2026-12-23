@@ -1,5 +1,29 @@
 # Conventions
 
+## Notation
+
+Wavefunctions
+
+$$
+    \phi, \psi
+$$
+
+Ensembles
+
+$$
+    \Phi, \Psi
+$$
+
+Hamiltonian, kinetic and potential energy
+
+$$
+    \hat{H} = \hat{T}+\hat{V} \qquad \hat{H}\ket{\phi}=E\ket{\phi}
+$$
+
+TODO: norms for functions, euclidian vectors & scalars. $|\cdot|$ vs $\|\cdot\|$. Make usage consistent.
+
+## Indices
+
 - Enumerate particles with $k\in\left\{1, 2, \dots, N\right\}$.
 
     $\left\{\phi_k\right\}_{k=1}^N=\left\{\phi_1, \phi_2, \dots, \phi_N\right\}$

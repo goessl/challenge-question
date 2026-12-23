@@ -11,7 +11,7 @@ Simplified subset of [`goessl/vector`](https://goessl.github.io/vector/).
 
 
 from operator import pos, neg, add, sub, mul, truediv, floordiv, mod
-from itertools import repeat, starmap, tee, zip_longest
+from itertools import repeat, starmap, zip_longest
 from typing import Any
 from collections.abc import Iterable
 
@@ -176,5 +176,4 @@ def vecabsq(v: Iterable) -> Any:
         ||\vec{v}||^2 = \sum_jv_j^2
     $$
     """
-    #tee for single exhaustible iterables
-    return vecdot(*tee(v, 2))
+    return sum(vi*vi for vi in v)

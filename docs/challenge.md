@@ -1,28 +1,34 @@
 # Challenge
 
-An ensemble of one-dimensional, orthonormal wavefunctions $\{\phi_k\}_{k=1}^N$
+An ensemble of one-dimensional, orthonormal wavefunctions $\Phi$
 
 $$
-    \phi_k:\mathbb{R}\to\mathbb{C} \qquad \phi_k\in L^2(\mathbb{R}) \qquad \Braket{\phi_k|\phi_l}=\delta_{kl} \ ,
+    \Phi=\{\phi_k\}_{k=1}^N \qquad \phi_k\in \mathcal{S}(\mathbb{R}, \mathbb{R}) \qquad \Braket{\phi_k|\phi_l}_{L^2(\mathbb{R})}=\delta_{kl} \ ,
 $$
 
-that all fulfill the Schrödinger equation for some unknown potential $V:\mathbb{R}\to\mathbb{R}$
+that all fulfill the Schrödinger equation for some unknown potential $V$
 
 $$
-    -\frac{1}{2}\phi_k''+V\phi_k = E_k\phi_k \ ,
+    V:\mathbb{R}\to\mathbb{R} \qquad -\frac{1}{2}\phi_k''+V\phi_k = E_k\phi_k \ ,
 $$
 
-have a particle density $n:\mathbb{R}\to\mathbb{R}_0^+$
+have a density $n$
 
 $$
-    n = \sum_{k=1}^N|\phi_k|^2 \ .
+    n:\mathbb{R}\to\mathbb{R}_0^+ \qquad n=\sum_{k=1}^N|\phi_k|^2 \ .
 $$
 
 What is the density to kinetic energy functional $T[n]$
 
 $$
-    T = -\frac{1}{2}\int_\mathbb{R}\sum_{k=1}^N\phi_k^*(x)\phi_k''(x)\,\mathrm{d}x \ ?
+    \braket{\hat{T}} = -\frac{1}{2}\int_\mathbb{R}\sum_{k=1}^N\phi_k^*(x)\phi_k''(x)\,\mathrm{d}x \ ?
 $$
+
+The following shizo-scribbles will regurgitate the one particle case and then study the limited two particle case, for now.
+
+!!! danger "Restrictions"
+
+    Currently the wavefunctions are restricted to the Schwartz space, which is probably necessary for the integrals to converge. All findings should be extendable to $L^2(\mathbb{R}, \mathbb{C})$ where the kinetic energy is finite ($H^1$?).
 
 ## Hohenberg-Kohn
 
@@ -31,7 +37,9 @@ $$
 - to the potential $V(x)$ up to an additive constant and
 - to the kinetic energy $\braket{\hat{T}}$.
 
-We will study the functional $T[n]$ in the more general way by neither requiring non-degeneracy nor a ground state.
+!!! tip "Generality"
+
+    This work will study & explore the functional $T[n]$ in the more general way by neither requiring non-degeneracy nor a ground state.
 
 !!! danger "Space of wavefunctions"
 

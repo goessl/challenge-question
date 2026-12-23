@@ -24,16 +24,16 @@ The ladder operators become
 
 $$
     \begin{aligned}
-        a^\dagger_{ij}&=\braket{i|\hat{a}^\dagger|j} & a_{ij}&=\braket{i|\hat{a}|j} \\
-        &=\braket{i|\sqrt{j+1}|j+1} & &= \braket{i|\sqrt{j}|j-1} \\
-        &=\sqrt{j+1}\delta_{i,j+1} & &= \sqrt{j}\delta_{i,j-1} \\
-        a^\dagger&=\begin{pmatrix}
+        a^\dagger_{ij} &= \braket{i|\hat{a}^\dagger|j} & a_{ij} &= \braket{i|\hat{a}|j} \\
+        &= \braket{i|\sqrt{j+1}|j+1} & &= \braket{i|\sqrt{j}|j-1} \\
+        &= \sqrt{j+1}\delta_{i,j+1} & &= \sqrt{j}\delta_{i,j-1} \\
+        a^\dagger &= \begin{pmatrix}
             0 &        0 &        0 & 0 \\
             1 &        0 &        0 & 0 & \cdots \\
             0 & \sqrt{2} &        0 & 0 \\
             0 &        0 & \sqrt{3} & 0 \\
               &   \vdots &          &   & \ddots
-        \end{pmatrix} & a&=\begin{pmatrix}
+        \end{pmatrix} & a &= \begin{pmatrix}
             0 &      1 &        0 & 0 \\
             0 &      0 & \sqrt{2} & 0        & \cdots \\
             0 &      0 &        0 & \sqrt{3} \\
@@ -55,9 +55,10 @@ $$
                     0 & -\sqrt{6} &          0 &          7 &          0 & -\sqrt{20} &          0 \\
                     0 &         0 & -\sqrt{12} &          0 &          9 &          0 & -\sqrt{30} \\
                     0 &         0 &          0 & -\sqrt{20} &          0 &         11 &          0 \\
-                    0 &         0 &          0 &            & -\sqrt{30} &          0 &         13 \\
+                    0 &         0 &          0 &          0 & -\sqrt{30} &          0 &         13 \\
                       &    \vdots &            &            &            &            &            & \ddots
-        \end{pmatrix}.
+        \end{pmatrix} \\
+        T_{ij} &= \frac{1}{4}\left((i+j+1)\,\delta_{ij}-\frac{\sqrt{(i+j)(i+j+2)}}{2}\delta_{|i-j|,2}\right) \ .
     \end{aligned}
 $$
 

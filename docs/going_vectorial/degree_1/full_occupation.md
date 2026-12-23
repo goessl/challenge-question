@@ -26,3 +26,5 @@ $$
 !!! danger "TODO"
 
     Idk seems trivial but maybe needs a full functional analysis semester to prove.
+    
+    Maybe [unitary invariance](../../immediate_deductions.md#unitary_invariance) to the canonical basis ensemble?

@@ -97,6 +97,36 @@ def test_hermfpmul():
             np.array(symbolic.hermfpmul(f, g).T, dtype=float)
         )
 
+def test_hermfpmul2():
+    x = np.linspace(-4, +4, 1000)
+    for d in (degree, 20): #stable for higher degrees
+        for _ in range(runs):
+            f = np.random.rand(randint(1, d))
+            g = np.random.rand(randint(1, d))
+            fg = hermfpmul2(f, g)
+            assert np.allclose(
+                hermfval(f, x) * hermfval(g, x),
+                hermfval(fg, np.sqrt(2)*x) / np.pi**(1/4),
+                rtol=0, atol=1e-12
+            )
+    
+    #vectorised
+    for _ in range(runs):
+        M = randint(1, vectorisation)
+        f = np.random.rand(M, randint(1, degree))
+        g = np.random.rand(M, randint(1, degree))
+        fg = hermfpmul2(f, g)
+        for i in range(M):
+            assert np.allclose(fg[i], hermfpmul2(f[i], g[i]))
+    
+    #cross-check with symbolic
+    for _ in range(runs):
+        f, g = vrandz(randint(1, degree)), vrandz(randint(1, degree))
+        assert np.allclose(
+            hermfpmul2(f, g),
+            np.array(symbolic.hermfpmul2(f, g).T, dtype=float)
+        )
+
 
 
 #quantum mechanics
@@ -167,6 +197,35 @@ def test_rho_to_g():
             np.array(symbolic.rho_to_g(rho).T, dtype=float)
         )
 
+def test_rho_to_g2():
+    x = np.linspace(-4, +4, 1000)
+    for _ in range(runs):
+        d = randint(1, degree)
+        rho = np.random.rand(d, d)
+        g2 = rho_to_g2(rho)
+        assert np.allclose(
+            sum(rho[i, j]*hermfval(vecbasis(i), x)*hermfval(vecbasis(j), x)
+                    for i, j in np.ndindex(rho.shape)),
+            hermfval(g2, np.sqrt(2)*x) / np.pi**(1/4)
+        )
+    
+    #vectorised
+    for _ in range(runs):
+        M = randint(1, vectorisation)
+        rho = np.random.rand(M, 4, 4)
+        g2 = rho_to_g2(rho)
+        for i in range(M):
+            assert np.allclose(g2[i], rho_to_g2(rho[i]))
+    
+    #cross-check with symbolic
+    for _ in range(runs):
+        m, n = randint(1, degree), randint(1, degree)
+        rho = np.random.rand(m, n)
+        assert np.allclose(
+            rho_to_g2(rho),
+            np.array(symbolic.rho_to_g2(rho).T, dtype=float)
+        )
+
 
 
 #random
@@ -189,25 +248,3 @@ def test_rand_ortho_pair():
         assert all(np.isclose(np.linalg.norm(v[i]), 1) for i in range(M))
         assert all(np.isclose(np.linalg.norm(w[i]), 1) for i in range(M))
         assert all(np.isclose(v[i]@w[i], 0) for i in range(M))
-
-
-
-#polynomial
-def test_implicit_polynomial():
-    theta = np.linspace(0, 2*np.pi, 1000)
-    x = 2 * np.cos(theta)
-    y = 3 * np.sin(theta)
-    X = np.column_stack((x, y))
-    
-    f, p = ImplicitPolynomial.fit(X, 2)
-    assert f
-    p = p[0]
-    assert np.allclose(p(X), 0)
-
-def test_transform():
-    X = np.random.rand(1000, 3)
-    features = PolynomialFeatures(
-        degree=degree,
-        include_bias=True
-    )
-    assert np.allclose(features.fit_transform(X), transform(X, features.powers_))

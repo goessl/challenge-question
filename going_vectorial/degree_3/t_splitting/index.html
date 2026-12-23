@@ -1,0 +1,3071 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Challenge Question attempt progress.">
+      
+      
+        <meta name="author" content="Sebastian Gössl">
+      
+      
+        <link rel="canonical" href="https://goessl.github.io/challenge-question/going_vectorial/degree_3/t_splitting/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>T Splitting - challenge-question</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#t-splitting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="challenge-question" class="md-header__button md-logo" aria-label="challenge-question" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            challenge-question
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              T Splitting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/goessl/challenge-question" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    goessl/challenge-question
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="challenge-question" class="md-nav__button md-logo" aria-label="challenge-question" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    challenge-question
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/goessl/challenge-question" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    goessl/challenge-question
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../challenge_question/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Challenge Question
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../challenge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../immediate_deductions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Immediate Deductions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../single_particle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Particle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preimage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Preimage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/squiggly_definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Squiggly Definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/squiggly_relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Squiggly Relations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/single_particle_again/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Particle Again
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Density
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Density
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density/preimage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preimage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density/kinetic_energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orthonormality
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Orthonormality
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/orthonormality/preimage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preimage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Density & Orthonormality
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Density & Orthonormality
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density_and_orthonormality/preimage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preimage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density_and_orthonormality/explicit_construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicit Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density_and_orthonormality/kinetic_energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density_and_orthonormality/non_uniqueness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Non-uniqueness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/density_and_orthonormality/closed_curves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Closed Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schrödinger
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Schrödinger
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/schroedinger/preimage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preimage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/schroedinger/ground_state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ground State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../preimage/discussion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discussion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Going Vectorial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Going Vectorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../choosing_a_basis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a Basis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Products
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Products
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/oh_look_a_polynomial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oh look, a Polynomial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/series_representation_where_there_shouldnt_be_one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Series Representation Where There Shouldn't Be One
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/even_better_product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Even Better Product
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../products/fitting_a_density/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fitting a Density
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Degree 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Degree 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Degree 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_1/full_occupation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Full Occupation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_1/explicit_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicit Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Degree 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Degree 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_2/orthonormal_complement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orthonormal Complement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../degree_2/explicit_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicit Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Degree 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Degree 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../some_algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Some Algebra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actually_degree_2_again_first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actually Degree 2 Again First
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../degree_3_-_almost_all_solutions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Degree 3 - Almost all Solutions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Any Degree
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Any Degree
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/one_complex_orbital/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One Complex Orbital
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/root_flipping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Root Flipping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/kinetic_energy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kinetic Energy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/pauli_test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pauli Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/splitting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Splitting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/implicit_polynomials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implicit Polynomials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../any_degree/discussion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discussion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../further_readings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Further Readings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mathematics_and_quantum_mechanics_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics &amp; Quantum Mechanics Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package `cq`
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Package `cq`
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cq/cq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cq/pythonic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cq.pythonic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cq/numeric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cq.numeric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cq/symbolic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cq.symbolic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approach
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Approach">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#same-density-means-difference-in-the-kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Same density means difference in the kernel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#difference-of-two-projectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difference of two projectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-cone-over-an-elliptic-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cone over an elliptic curve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-most-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At most two
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="At most two">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-partner-equation-with-a-square-root-of-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The partner equation with a square root of one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#first-stage-four-linear-equations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First stage: four linear equations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-shape-of-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The shape of \(C\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cases-by-rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cases by rank
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rank-1-three-ensembles-are-stuck-in-a-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rank 1: three ensembles are stuck in a plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-terms-of-the-density" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In terms of the density
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#size-of-the-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size of the gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parity-symmetric-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parity symmetric pairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overlap-with-the-quadratic-collapse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overlap with the quadratic collapse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sampling_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sampling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-mathcals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On \(\mathcal{S}\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#away-from-mathcals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Away from \(\mathcal{S}\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Away from \(\mathcal{S}\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-partner-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The partner equation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-residual-is-a-distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The residual is a distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#computing-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computing \(m\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="t-splitting">T Splitting</h1>
+<h2 id="task">Task</h2>
+<p>Find the set of all valid ensembles whose density also stems from a second valid ensemble with a different kinetic energy:</p>
+<div class="arithmatex">\[
+    \mathcal{S} = \left\{\rho \mid \underbrace{\rho=\rho^T, \ \rho^2=\rho, \ \operatorname{tr}\rho=2}_\text{valid ensemble}, \ \exists\rho' \ \text{valid}: \ \underbrace{\vec{g}(\rho')=\vec{g}(\rho)}_\text{same density}, \ \underbrace{\braket{\hat{T}}_{\rho'}\neq\braket{\hat{T}}_\rho}_\text{different energy}\right\}
+\]</div>
+<p>Describe it in terms of the orbitals <span class="arithmatex">\(\vec{v}, \vec{w}\)</span>, of <span class="arithmatex">\(\rho\)</span>, and of the density <span class="arithmatex">\(\vec{g}\)</span>.</p>
+<h2 id="approach">Approach</h2>
+<h3 id="same-density-means-difference-in-the-kernel">Same density means difference in the kernel</h3>
+<p><span class="arithmatex">\(\vec{g}(\rho)\)</span> is linear, so</p>
+<div class="arithmatex">\[
+    \vec{g}(\rho)=\vec{g}(\rho') \quad\Leftrightarrow\quad \Delta:=\rho-\rho'\in\ker\vec{g}
+\]</div>
+<p>The kernel (in the symmetric matrices) is 3-dimensional, exactly the free parameters <span class="arithmatex">\(t_2, t_3, t_4\)</span> of <a href="../degree_3_-_almost_all_solutions/">Degree 3 - Almost all Solutions</a>:</p>
+<div class="arithmatex">\[
+    K_0 = \begin{pmatrix}
+        -1 &amp; 0 &amp; -\frac{\sqrt{2}}{2} &amp; 0 \\
+        0 &amp; 1 &amp; 0 &amp; 0 \\
+        -\frac{\sqrt{2}}{2} &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; 0
+    \end{pmatrix}, \quad
+    K_1 = \begin{pmatrix}
+        0 &amp; -\sqrt{2} &amp; 0 &amp; -\sqrt{3} \\
+        -\sqrt{2} &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 1 &amp; 0 &amp; 0 \\
+        -\sqrt{3} &amp; 0 &amp; 0 &amp; 0
+    \end{pmatrix}, \quad
+    K_2 = \begin{pmatrix}
+        -1 &amp; 0 &amp; -\frac{\sqrt{2}}{4} &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; -\frac{\sqrt{6}}{4} \\
+        -\frac{\sqrt{2}}{4} &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; -\frac{\sqrt{6}}{4} &amp; 0 &amp; 0
+    \end{pmatrix}
+\]</div>
+<div class="arithmatex">\[
+    \frac{\partial\rho}{\partial t_2}=-2K_0, \qquad \frac{\partial\rho}{\partial t_3}=-2K_1, \qquad \frac{\partial\rho}{\partial t_4}=-\frac{2}{3}K_0+4K_2
+\]</div>
+<p><span class="arithmatex">\(K_0\)</span> and <span class="arithmatex">\(K_2\)</span> are even (they only touch <span class="arithmatex">\(h_0, h_2\)</span> with each other and <span class="arithmatex">\(h_1, h_3\)</span> with each other), <span class="arithmatex">\(K_1\)</span> is odd: its off-diagonal parity block is the matrix <span class="arithmatex">\(N\)</span> of the <a href="../quadratic_collapse/">quadratic collapse</a>. <span class="arithmatex">\(\operatorname{tr}\Delta=0\)</span> is automatic (<span class="arithmatex">\(g_0=\operatorname{tr}\rho\)</span>).</p>
+<p>The energy gap is linear in <span class="arithmatex">\(\Delta\)</span> and nothing else:</p>
+<div class="arithmatex">\[
+    \Delta = xK_0+yK_1+zK_2 \qquad\Rightarrow\qquad \braket{\hat{T}}_\rho-\braket{\hat{T}}_{\rho'} = \operatorname{tr}\Delta\hat{T} = x+2z
+\]</div>
+<p>So the question is: which <span class="arithmatex">\(\Delta\in\ker\vec{g}\)</span> are differences of two valid ensembles, and which ensembles are they?</p>
+<h3 id="difference-of-two-projectors">Difference of two projectors</h3>
+<p>Write both with their sum <span class="arithmatex">\(R:=\rho+\rho'-I\)</span>:</p>
+<div class="arithmatex">\[
+    \rho = \frac{1}{2}(I+R+\Delta), \qquad \rho' = \frac{1}{2}(I+R-\Delta)
+\]</div>
+<p>Then</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        \rho^2=\rho &amp;\quad\Leftrightarrow\quad R^2+\Delta^2+(R\Delta+\Delta R)=I \\
+        \rho'^2=\rho' &amp;\quad\Leftrightarrow\quad R^2+\Delta^2-(R\Delta+\Delta R)=I \\
+        \text{both} &amp;\quad\Leftrightarrow\quad R\Delta=-\Delta R, \quad R^2=I-\Delta^2
+    \end{aligned}
+\]</div>
+<p>and <span class="arithmatex">\(\operatorname{tr}\rho=2\Leftrightarrow\operatorname{tr}R=0\)</span>.</p>
+<p><span class="arithmatex">\(R\)</span> anticommutes with <span class="arithmatex">\(\Delta\)</span>, so it maps eigenvectors of <span class="arithmatex">\(\Delta\)</span> with eigenvalue <span class="arithmatex">\(\lambda\)</span> to ones with <span class="arithmatex">\(-\lambda\)</span>: the spectrum of <span class="arithmatex">\(\Delta\)</span> is symmetric, <span class="arithmatex">\(\{\pm a_1, \pm a_2\}\)</span>. <span class="arithmatex">\(R^2=I-\Delta^2\)</span> needs <span class="arithmatex">\(a_k\leq1\)</span>. Conversely, for such a <span class="arithmatex">\(\Delta\)</span> with eigenvectors <span class="arithmatex">\(\Delta\vec{d}_k^\pm=\pm a_k\vec{d}_k^\pm\)</span></p>
+<div class="arithmatex">\[
+    R = \sum_{k=1}^2\varepsilon_k\sqrt{1-a_k^2}\left(\vec{d}_k^+\vec{d}_k^{-T}+\vec{d}_k^-\vec{d}_k^{+T}\right), \qquad \varepsilon_k\in\{-1, +1\}
+\]</div>
+<p>does the job. <span class="arithmatex">\(a_k=\sin\theta_k\)</span> are the sines of the principal angles between the two occupied planes (two-projector theorem, Halmos).</p>
+<p>A traceless <span class="arithmatex">\(4\times4\)</span> matrix has symmetric spectrum iff its characteristic polynomial is even, i.e. iff <span class="arithmatex">\(\operatorname{tr}\Delta^3=0\)</span>. So</p>
+<div class="arithmatex">\[
+    \Delta=\rho-\rho' \ \text{for valid} \ \rho, \rho' \quad\Leftrightarrow\quad \operatorname{tr}\Delta=0, \quad \operatorname{tr}\Delta^3=0, \quad \|\Delta\|\leq1
+\]</div>
+<p>(<span class="arithmatex">\(\|\cdot\|\)</span> the largest absolute eigenvalue). Inside <span class="arithmatex">\(\ker\vec{g}\)</span> the first holds automatically, leaving <strong>one cubic equation</strong>.</p>
+<h3 id="a-cone-over-an-elliptic-curve">A cone over an elliptic curve</h3>
+<p>In the kernel coordinates:</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        \operatorname{tr}\Delta^3 &amp;= -\frac{3}{4}\left(2x^3+6x^2z+3xz^2+24y^2z\right) \\
+        \operatorname{tr}\Delta^2 &amp;= 3\left(x^2+xz+4y^2+z^2\right) = 2\left(a_1^2+a_2^2\right) \\
+        \det\Delta &amp;= \frac{3}{64}\left(2xz-8y^2+3z^2\right)^2 = a_1^2a_2^2
+    \end{aligned}
+\]</div>
+<p>The splitting directions form the cone</p>
+<div class="arithmatex">\[
+    \boxed{2x^3+6x^2z+3xz^2+24y^2z=0}
+\]</div>
+<p>(in the docs' free parameters: <span class="arithmatex">\(27\delta t_2^3-135\delta t_2^2\delta t_4+63\delta t_2\delta t_4^2-648\delta t_3^2\delta t_4+37\delta t_4^3=0\)</span>). In the chart <span class="arithmatex">\(z=1\)</span></p>
+<div class="arithmatex">\[
+    y = \pm\sqrt{-\frac{x\left(2x^2+6x+3\right)}{24}}, \qquad x\in\left[\frac{-3+\sqrt{3}}{2}, 0\right] \ \text{(oval)} \quad\text{or}\quad x\leq\frac{-3-\sqrt{3}}{2} \ \text{(branch)}
+\]</div>
+<p>The branch closes through <span class="arithmatex">\(z=0\)</span>, which is <span class="arithmatex">\(\Delta\propto K_1\)</span>. With <span class="arithmatex">\(\xi=-2x/z-2\)</span>, <span class="arithmatex">\(\eta=\sqrt{96}y/z\)</span> it is the elliptic curve</p>
+<div class="arithmatex">\[
+    \eta^2 = \xi^3-6\xi-4 = (\xi+2)(\xi^2-2\xi-2)
+\]</div>
+<p>with three real roots, hence two real components: the oval (containing <span class="arithmatex">\(K_2\)</span>) and the branch (containing <span class="arithmatex">\(K_1\)</span>).</p>
+<p>Two degenerate cases never happen on the real cone:</p>
+<ul>
+<li><span class="arithmatex">\(\det\Delta=0\)</span> (the two planes share an orbital): the conic <span class="arithmatex">\(2xz-8y^2+3z^2=0\)</span> misses the real curve (<span class="arithmatex">\(z=1\)</span> would need <span class="arithmatex">\(2x^3+6x^2+9x+9=0\)</span>, whose only real root <span class="arithmatex">\(x\approx-1.6\)</span> gives <span class="arithmatex">\(y^2=(2x+3)/8&lt;0\)</span>; <span class="arithmatex">\(z=0\)</span> gives <span class="arithmatex">\(-8y^2\neq0\)</span>).</li>
+<li><span class="arithmatex">\(a_1=a_2\)</span>: numerically <span class="arithmatex">\(a_2&lt;0.58\,a_1\)</span> everywhere.</li>
+</ul>
+<p>So every <span class="arithmatex">\(\Delta\)</span> on the cone with <span class="arithmatex">\(0&lt;\|\Delta\|&lt;1\)</span> gives exactly four pairs (<span class="arithmatex">\(\varepsilon_1, \varepsilon_2\)</span>), two at <span class="arithmatex">\(\|\Delta\|=1\)</span>.</p>
+<h3 id="at-most-two">At most two</h3>
+<p><strong>Claim:</strong> no density carries more than two kinetic energies.</p>
+<p>If one did, pick one ensemble per energy. So it suffices to show: there are no three valid ensembles <span class="arithmatex">\(\rho_1, \rho_2, \rho_3\)</span> with the same density and pairwise different energies.</p>
+<h4 id="the-partner-equation-with-a-square-root-of-one">The partner equation with a square root of one</h4>
+<p>Write a valid ensemble through its square root of one,</p>
+<div class="arithmatex">\[
+    S := 2\rho-I, \qquad S^2=I, \qquad \operatorname{tr}S=0
+\]</div>
+<p>(<span class="arithmatex">\(\rho^2=\rho\Leftrightarrow\left(\rho-\frac{1}{2}\right)^2=\frac{1}{4}\)</span>). <span class="arithmatex">\(\rho'=\rho-\Delta\)</span> is valid iff (see <a href="#the-partner-equation">the partner equation</a> below)</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        0 &amp;= \Delta^2+\Delta-\rho\Delta-\Delta\rho &amp;&amp;\mid \rho=\frac{1}{2}(I+S) \\
+        0 &amp;= \Delta^2+\Delta-\frac{1}{2}(S\Delta+\Delta S)-\Delta &amp;&amp;\mid \cdot(-2) \\
+        S\Delta+\Delta S &amp;= 2\Delta^2
+    \end{aligned}
+\]</div>
+<p>So the partners of <span class="arithmatex">\(\rho\)</span> are the solutions <span class="arithmatex">\(\Delta=xK_0+yK_1+zK_2\)</span> of ten quadratic equations in three unknowns, always including <span class="arithmatex">\(\Delta=0\)</span>. Write <span class="arithmatex">\(\{A, B\}:=AB+BA\)</span> and <span class="arithmatex">\(\left\langle A, B\right\rangle:=\operatorname{tr}AB\)</span>.</p>
+<h4 id="first-stage-four-linear-equations">First stage: four linear equations</h4>
+<p>The six products <span class="arithmatex">\(\{K_a, K_b\}\)</span>, <span class="arithmatex">\(a\leq b\)</span>, are linearly independent, so a 4-dimensional space <span class="arithmatex">\(\mathcal{N}\)</span> of symmetric matrices is orthogonal to all of them:</p>
+<div class="arithmatex">\[
+    N_1 = \begin{pmatrix}
+        0 &amp; \frac{\sqrt{2}}{3} &amp; 0 &amp; -\frac{5\sqrt{3}}{9} \\
+        \frac{\sqrt{2}}{3} &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 1 &amp; 0 &amp; 0 \\
+        -\frac{5\sqrt{3}}{9} &amp; 0 &amp; 0 &amp; 0
+    \end{pmatrix}, \quad
+    N_2 = \begin{pmatrix}
+        1 &amp; 0 &amp; 2\sqrt{2} &amp; 0 \\
+        0 &amp; -6 &amp; 0 &amp; \frac{5\sqrt{6}}{3} \\
+        2\sqrt{2} &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; \frac{5\sqrt{6}}{3} &amp; 0 &amp; 0
+    \end{pmatrix}, \quad
+    N_3 = \begin{pmatrix}
+        0 &amp; \frac{\sqrt{3}}{3} &amp; 0 &amp; -\frac{\sqrt{2}}{3} \\
+        \frac{\sqrt{3}}{3} &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; 1 \\
+        -\frac{\sqrt{2}}{3} &amp; 0 &amp; 1 &amp; 0
+    \end{pmatrix}, \quad
+    N_4 = \begin{pmatrix}
+        0 &amp; 0 &amp; \frac{\sqrt{2}}{2} &amp; 0 \\
+        0 &amp; -1 &amp; 0 &amp; \frac{\sqrt{6}}{6} \\
+        \frac{\sqrt{2}}{2} &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; \frac{\sqrt{6}}{6} &amp; 0 &amp; 1
+    \end{pmatrix}
+\]</div>
+<p><span class="arithmatex">\(\Delta^2=\frac{1}{2}\sum_{a,b}\delta_a\delta_b\{K_a, K_b\}\)</span>, so pairing the partner equation with <span class="arithmatex">\(N_i\)</span> kills its right hand side:</p>
+<div class="arithmatex">\[
+    C(\vec{g})\vec{\delta}=\vec{0}, \qquad C_{ik}=\left\langle N_i, \{S, K_k\}\right\rangle, \qquad \vec{\delta}=(x, y, z)^T
+\]</div>
+<p><span class="arithmatex">\(C\)</span> depends on the density only: <span class="arithmatex">\(\left\langle N_i, \{S, K_k\}\right\rangle=\left\langle S, \{N_i, K_k\}\right\rangle\)</span> and <span class="arithmatex">\(\{N_i, K_k\}\perp\ker\vec{g}\)</span>, because <span class="arithmatex">\(\left\langle\{N_i, K_k\}, K_l\right\rangle=\left\langle N_i, \{K_k, K_l\}\right\rangle=0\)</span>. So every ensemble with density <span class="arithmatex">\(\vec{g}\)</span> gives the same <span class="arithmatex">\(C(\vec{g})\)</span>, and all differences inside one density lie in <span class="arithmatex">\(\ker C(\vec{g})\)</span>. These are four linear equations of the same kind as the <a href="../degree_3_-_almost_all_solutions/#selection">Cramer approach</a>, written without a basis.</p>
+<p>Additionally, for any two valid ensembles</p>
+<div class="arithmatex">\[
+    \operatorname{tr}\Delta^2 = 4-2\operatorname{tr}\rho\rho' = 2\operatorname{tr}\rho\Delta
+\]</div>
+<p>is a sphere through <span class="arithmatex">\(\Delta=0\)</span> in the kernel.</p>
+<h4 id="the-shape-of-c">The shape of <span class="arithmatex">\(C\)</span></h4>
+<p>With the six linear forms</p>
+<div class="arithmatex">\[
+    x_1=C_{31}, \quad x_2=C_{33}, \quad x_3=C_{22}, \qquad y_1=C_{41}, \quad y_2=C_{21}, \quad y_3=C_{23}
+\]</div>
+<p>the whole matrix is</p>
+<div class="arithmatex">\[
+    C = \begin{pmatrix}
+        \sqrt{6}\left(-\frac{8}{3}x_1+x_2\right) &amp; \frac{4}{3}y_1 &amp; \sqrt{6}\left(-\frac{3}{2}x_1+\frac{1}{3}x_2\right) \\
+        y_2 &amp; x_3 &amp; y_3 \\
+        x_1 &amp; \frac{2\sqrt{6}}{3}y_1 &amp; x_2 \\
+        y_1 &amp; \sqrt{6}\left(6x_1-2x_2\right) &amp; 0
+    \end{pmatrix}
+\]</div>
+<p>The <span class="arithmatex">\(x_k\)</span> only see the odd coefficients <span class="arithmatex">\(g_1, g_3, g_5\)</span>, the <span class="arithmatex">\(y_k\)</span> only the even ones <span class="arithmatex">\(g_2, g_4, g_6\)</span>, and the six forms are independent (a coordinate system for <span class="arithmatex">\(S\)</span> modulo <span class="arithmatex">\(\ker\vec{g}\)</span>). <span class="arithmatex">\(x_1=x_2=0\)</span> is <span class="arithmatex">\((g_1, g_3, g_5)\parallel(4\sqrt{30}, 12\sqrt{5}, 15)\)</span>, and <span class="arithmatex">\(y_1=0\)</span> is <span class="arithmatex">\(\tilde{\Gamma}=0\)</span> of the <a href="../quadratic_collapse/#in-terms-of-the-density">quadratic collapse</a>.</p>
+<h4 id="cases-by-rank">Cases by rank</h4>
+<ul>
+<li><span class="arithmatex">\(\operatorname{rank}C=3\)</span>: only <span class="arithmatex">\(\Delta=0\)</span>, <strong>one ensemble</strong>.</li>
+<li><span class="arithmatex">\(\operatorname{rank}C=2\)</span>: the differences lie on a line through <span class="arithmatex">\(0\)</span>, which meets the sphere only once more: <strong>at most two ensembles</strong>.</li>
+<li><span class="arithmatex">\(\operatorname{rank}C\leq1\)</span> <span class="arithmatex">\(\Leftrightarrow\)</span> <span class="arithmatex">\(x_1=x_2=y_1=0\)</span>. The minors of rows 1 and 3 give <span class="arithmatex">\(y_1(-12x_1+4x_2)=6x_1y_1=0\)</span>. If <span class="arithmatex">\(y_1\neq0\)</span>, then <span class="arithmatex">\(x_1=x_2=0\)</span>, and rows 1 and 4 are <span class="arithmatex">\((0, \frac{4}{3}y_1, 0)\)</span> and <span class="arithmatex">\((y_1, 0, 0)\)</span>, rank 2. So <span class="arithmatex">\(y_1=0\)</span>. Then rows 3 and 4 give <span class="arithmatex">\(x_1(6x_1-2x_2)=x_2(6x_1-2x_2)=0\)</span>. So either <span class="arithmatex">\(x_1=x_2=0\)</span>, or <span class="arithmatex">\(x_2=3x_1\)</span>, and then the minor <span class="arithmatex">\(\frac{3}{2}x_1^2-3x_1x_2+x_2^2=\frac{3}{2}x_1^2\)</span> of rows 1 and 3 forces <span class="arithmatex">\(x_1=0\)</span> as well. What is left is the single row <span class="arithmatex">\((y_2, x_3, y_3)\)</span>.</li>
+<li><span class="arithmatex">\(\operatorname{rank}C=0\)</span>: all six forms vanish, so <span class="arithmatex">\(S\in\ker\vec{g}\)</span>. But no <span class="arithmatex">\(S\in\ker\vec{g}\)</span> has <span class="arithmatex">\(S^2=I\)</span>: the Gröbner basis of the ten equations <span class="arithmatex">\((xK_0+yK_1+zK_2)^2=I\)</span> is <span class="arithmatex">\(\{1\}\)</span> (no solution, not even complex). <strong>Never happens.</strong></li>
+</ul>
+<h4 id="rank-1-three-ensembles-are-stuck-in-a-plane">Rank 1: three ensembles are stuck in a plane</h4>
+<p>Let <span class="arithmatex">\(\operatorname{rank}C=1\)</span> and <span class="arithmatex">\(L:=\ker C(\vec{g})\)</span>, a plane. Suppose <span class="arithmatex">\(\rho_1, \rho_2, \rho_3\)</span> have this density and pairwise different energies. Their three differences are pairwise non-parallel (a triangle) and lie in <span class="arithmatex">\(L\)</span>. Each is a difference of two valid ensembles, so it lies on the cone, i.e. its direction is a point of the elliptic curve. In the projective plane <span class="arithmatex">\(L\)</span> is a line, and a smooth cubic contains no line, so it meets <span class="arithmatex">\(L\)</span> in at most three points. <strong>The three sides of the triangle point exactly along the three intersection points of the curve with <span class="arithmatex">\(L\)</span>.</strong></p>
+<p><em>(a) <span class="arithmatex">\(K_1\in L\)</span></em> (<span class="arithmatex">\(x_3=0\)</span>). <span class="arithmatex">\(K_1\)</span> is on the curve (<span class="arithmatex">\(x=z=0\)</span>), so it is one of the three intersection points, and one side of the triangle is parallel to <span class="arithmatex">\(K_1\)</span>. Along <span class="arithmatex">\(K_1\)</span> the energy gap is <span class="arithmatex">\(x+2z=0\)</span>, so two of the three energies agree. Contradiction.</p>
+<p><em>(b) <span class="arithmatex">\(K_1\notin L\)</span></em>. Then <span class="arithmatex">\(L=\operatorname{span}(e_1, e_2)\)</span> with <span class="arithmatex">\(e_1=K_0+pK_1\)</span>, <span class="arithmatex">\(e_2=K_2+qK_1\)</span>, <span class="arithmatex">\(p, q\in\mathbb{R}\)</span>. Take <span class="arithmatex">\(S\)</span> of <span class="arithmatex">\(\rho_1\)</span>; its partners <span class="arithmatex">\(\Delta_2=\rho_1-\rho_2\)</span> and <span class="arithmatex">\(\Delta_3=\rho_1-\rho_3\)</span> span <span class="arithmatex">\(L\)</span>. Insert <span class="arithmatex">\(\Delta=se_1+te_2\)</span>:</p>
+<div class="arithmatex">\[
+    s\{S, e_1\}+t\{S, e_2\} = 2\left(s^2e_1^2+st\{e_1, e_2\}+t^2e_2^2\right)
+\]</div>
+<p>Pair with any <span class="arithmatex">\(Y\perp Q(L):=\operatorname{span}(e_1^2, \{e_1, e_2\}, e_2^2)\)</span>: the right hand side drops out, <span class="arithmatex">\(s\left\langle Y, \{S, e_1\}\right\rangle+t\left\langle Y, \{S, e_2\}\right\rangle=0\)</span>. This holds for the two independent <span class="arithmatex">\((s, t)\)</span> of <span class="arithmatex">\(\Delta_2\)</span> and <span class="arithmatex">\(\Delta_3\)</span>, so both coefficients vanish, for every such <span class="arithmatex">\(Y\)</span>:</p>
+<div class="arithmatex">\[
+    \{S, e_1\}\in Q(L), \qquad \{S, e_2\}\in Q(L)
+\]</div>
+<p>That is linear in <span class="arithmatex">\(S\)</span>, and every <span class="arithmatex">\(S\in L\)</span> solves it trivially. Any other solution has, modulo <span class="arithmatex">\(\ker\vec{g}\)</span>, <span class="arithmatex">\(x_1=x_2=y_1=0\)</span> and <span class="arithmatex">\((y_2, x_3, y_3)\propto(-p, 1, -q)\)</span> (pairing with <span class="arithmatex">\(\mathcal{N}\subset Q(L)^\perp\)</span> gives <span class="arithmatex">\(L\subseteq\ker C(S)\)</span>). So, up to <span class="arithmatex">\(L\)</span>, <span class="arithmatex">\(S=\lambda\sigma_0+\mu K_1\)</span> with the one fixed matrix</p>
+<div class="arithmatex">\[
+    \sigma_0 = \begin{pmatrix}
+        \frac{19p}{18}-\frac{4q}{9} &amp; -\frac{7\sqrt{2}}{48} &amp; \frac{\sqrt{2}(-7p+3q)}{12} &amp; \frac{\sqrt{3}}{24} \\
+        -\frac{7\sqrt{2}}{48} &amp; -\frac{p}{9}+\frac{q}{18} &amp; -\frac{1}{6} &amp; \frac{\sqrt{6}(-5p+q)}{36} \\
+        \frac{\sqrt{2}(-7p+3q)}{12} &amp; -\frac{1}{6} &amp; \frac{p}{18}-\frac{q}{9} &amp; -\frac{\sqrt{6}}{16} \\
+        \frac{\sqrt{3}}{24} &amp; \frac{\sqrt{6}(-5p+q)}{36} &amp; -\frac{\sqrt{6}}{16} &amp; -p+\frac{q}{2}
+    \end{pmatrix}
+\]</div>
+<p>(<span class="arithmatex">\(\sigma_0\perp\ker\vec{g}\)</span>, traceless, <span class="arithmatex">\(x_3=1\)</span>, <span class="arithmatex">\(y_2=-p\)</span>, <span class="arithmatex">\(y_3=-q\)</span>). <span class="arithmatex">\(\mu\)</span> alone does not work (<span class="arithmatex">\(\{K_1, e_j\}\notin Q(L)\)</span> by independence of the products), so <span class="arithmatex">\(\lambda=1\)</span>. Write <span class="arithmatex">\(\{\sigma_0, e_j\}=\sum_{c,d}T^{(j)}_{cd}K_cK_d\)</span> and <span class="arithmatex">\(\vec{n}=(-p, 1, -q)^T\)</span>. Then <span class="arithmatex">\(\{S, e_j\}\in Q(L)\)</span> becomes <span class="arithmatex">\(T^{(j)}\vec{n}=-\mu\vec{e}_j\)</span> for <span class="arithmatex">\(j=1, 2\)</span>, i.e. five polynomial equations in <span class="arithmatex">\(p, q\)</span>:</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        24pq-16q^2-1 &amp;= 0 \\
+        36p^3-24p^2q+3p-q &amp;= 0 \\
+        96p^2q-144pq^2-3p+80q^3+6q &amp;= 0 \\
+        12p^2-48pq+40q^2+3 &amp;= 0
+    \end{aligned}
+\]</div>
+<p>(the first one appears twice). Their Gröbner basis is</p>
+<div class="arithmatex">\[
+    p = -\frac{80q^3+8q}{3}, \qquad q^4+\frac{q^2}{8}+\frac{1}{640}=0 \quad\Leftrightarrow\quad q^2=\frac{-5\pm\sqrt{15}}{80}&lt;0
+\]</div>
+<p>No real <span class="arithmatex">\(q\)</span>. So for every real plane <span class="arithmatex">\(L\not\ni K_1\)</span> the solutions are exactly <span class="arithmatex">\(S\in L\subset\ker\vec{g}\)</span>, and those have no <span class="arithmatex">\(S^2=I\)</span> (rank 0 case). Contradiction.</p>
+<h4 id="conclusion">Conclusion</h4>
+<p><strong>No density carries three different kinetic energies.</strong> Two are attained (the <a href="#parity-symmetric-pairs">splitting example</a>). Three <em>ensembles</em> with one density do exist, as case (a) allows. At two isolated densities <span class="arithmatex">\(\vec{z}^*\)</span> and <span class="arithmatex">\(\vec{z}^{**}=\vec{g}(I)-\vec{z}^*\)</span>, the parity symmetric</p>
+<div class="arithmatex">\[
+    \rho^*=\vec{e}\vec{e}^T+\vec{o}\vec{o}^T, \qquad \vec{e}=\cos\vartheta\,h_0+\sin\vartheta\,h_2, \quad \vec{o}=\cos\varphi\,h_1+\sin\varphi\,h_3, \qquad \vartheta\approx-0.953326, \ \varphi\approx0.258453
+\]</div>
+<p>has two partners <span class="arithmatex">\(\Delta=(x, \pm y, z)\approx(0.869353, \pm0.139141, -0.314427)\)</span>, mirror images under parity, differing by a multiple of <span class="arithmatex">\(K_1\)</span>. The energies are <span class="arithmatex">\(1.76128\)</span> and <span class="arithmatex">\(1.52078\)</span> twice. (<span class="arithmatex">\(\vec{z}^{**}\)</span> is the particle-hole image <span class="arithmatex">\(I-\rho\)</span>, with <span class="arithmatex">\(T\to4-T\)</span>.)</p>
+<p>All exact steps were checked with sympy (the matrix <span class="arithmatex">\(C\)</span>, the Gröbner bases), and the rank-1 elimination was cross-checked numerically: for random real <span class="arithmatex">\(p, q\)</span> the linear system has exactly the 2-dimensional solution space <span class="arithmatex">\(L\)</span>, and a third solution appears only at the four imaginary roots.</p>
+<h2 id="solution">Solution</h2>
+<div class="arithmatex">\[
+    \boxed{\mathcal{S} = \left\{\rho=\frac{1}{2}\left(I+R+\Delta\right) \ \middle| \ \begin{array}{l}
+        \Delta=xK_0+yK_1+zK_2\neq0, \ 2x^3+6x^2z+3xz^2+24y^2z=0, \ \|\Delta\|\leq1, \ x+2z\neq0 \\
+        R=\sum_k\varepsilon_k\sqrt{1-a_k^2}\left(\vec{d}_k^+\vec{d}_k^{-T}+\vec{d}_k^-\vec{d}_k^{+T}\right), \ \varepsilon_k=\pm1
+    \end{array}\right\}}
+\]</div>
+<p>The partner is <span class="arithmatex">\(\rho'=\frac{1}{2}(I+R-\Delta)\)</span>, with <span class="arithmatex">\(\braket{\hat{T}}_\rho-\braket{\hat{T}}_{\rho'}=x+2z\)</span>.</p>
+<p>In orbitals: with <span class="arithmatex">\(\cos2\varphi_k=a_k\)</span>, i.e. <span class="arithmatex">\(\varphi_k=\pm\frac{1}{2}\arccos a_k\)</span> (the sign is <span class="arithmatex">\(\varepsilon_k\)</span>),</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        \vec{v} &amp;= \cos\varphi_1\vec{d}_1^++\sin\varphi_1\vec{d}_1^- &amp; \vec{v}' &amp;= \sin\varphi_1\vec{d}_1^++\cos\varphi_1\vec{d}_1^- \\
+        \vec{w} &amp;= \cos\varphi_2\vec{d}_2^++\sin\varphi_2\vec{d}_2^- &amp; \vec{w}' &amp;= \sin\varphi_2\vec{d}_2^++\cos\varphi_2\vec{d}_2^-
+    \end{aligned}
+\]</div>
+<p>The partner orbitals are the mirror images in the bisectors of <span class="arithmatex">\(\vec{d}_k^+\)</span> and <span class="arithmatex">\(\vec{d}_k^-\)</span>, and <span class="arithmatex">\(|\braket{\vec{v}|\vec{v}'}|=\sqrt{1-a_1^2}=\cos\theta_1\)</span>.</p>
+<p>Parameters: a direction on the curve (1), a scale <span class="arithmatex">\(\|\Delta\|\in]0, 1]\)</span> (1), and the discrete <span class="arithmatex">\(\varepsilon_1, \varepsilon_2\)</span>. So <span class="arithmatex">\(\mathcal{S}\)</span> is 2-dimensional, codimension 2 in <span class="arithmatex">\(\mathrm{Gr}(2, 4)\)</span>. Every <span class="arithmatex">\(\rho\in\mathcal{S}\)</span> has exactly one partner, except <span class="arithmatex">\(\rho^*\)</span> and its particle-hole image <span class="arithmatex">\(I-\rho^*\)</span>. Each of those two has two partners (with the same energy, see <a href="#conclusion">at most two</a>), so there, and only there, the parametrisation is two-to-one. Swapping <span class="arithmatex">\(\rho\leftrightarrow\rho'\)</span> is <span class="arithmatex">\(\Delta\to-\Delta\)</span>. On the unit sphere the oval lifts to two circles (<span class="arithmatex">\(\hat{\Delta}\)</span> and <span class="arithmatex">\(-\hat{\Delta}\)</span> on different ones), the branch to one.</p>
+<div class="admonition note">
+<p class="admonition-title">Non-unique <span class="arithmatex">\(\rho\)</span>, unique <span class="arithmatex">\(T\)</span></p>
+<p>On the cone, <span class="arithmatex">\(x+2z=0\)</span> gives <span class="arithmatex">\(2z(12y^2+z^2)=0\)</span>, so only <span class="arithmatex">\(\Delta\propto K_1\)</span>. These pairs are different ensembles with the same energy. Both have their odd block <span class="arithmatex">\(X\propto N\)</span>, hence an even density (<span class="arithmatex">\(g_1=g_3=g_5=0\)</span>), and both lie in the collapse piece <span class="arithmatex">\(\mathcal{C}_3\)</span>.</p>
+</div>
+<h2 id="in-terms-of-the-density">In terms of the density</h2>
+<p><span class="arithmatex">\(\vec{g}(\rho)=\vec{g}(\rho')=\vec{g}\left(\frac{1}{2}(I+R)\right)\)</span>: the midpoint has the same density. Its eigenvalues pair up, <span class="arithmatex">\(\lambda\leftrightarrow1-\lambda\)</span>.</p>
+<p>From <span class="arithmatex">\(\vec{g}\)</span> alone the rank of the Cramer matrix <span class="arithmatex">\(C(\vec{g})\)</span> tells where one is:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\operatorname{rank}C(\vec{g})\)</span></th>
+<th>where</th>
+<th>ensembles with this <span class="arithmatex">\(\vec{g}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>generic</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(\vec{g}(\mathcal{S})\)</span>, codimension 2</td>
+<td>exactly 2, different <span class="arithmatex">\(T\)</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td><span class="arithmatex">\(x_1=x_2=y_1=0\)</span>, contains <span class="arithmatex">\(\vec{g}(\mathcal{C}_3)\)</span> of the <a href="../quadratic_collapse/">quadratic collapse</a></td>
+<td>1, except on curves; 3 (two energies) at <span class="arithmatex">\(\vec{z}^*, \vec{z}^{**}\)</span></td>
+</tr>
+<tr>
+<td>0</td>
+<td>never</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="arithmatex">\(\operatorname{rank}C\leq2\)</span> is where all four 3-out-of-4 picks give <span class="arithmatex">\(0/0\)</span> (all four <span class="arithmatex">\(3\times3\)</span> minors vanish). That set is <span class="arithmatex">\(\vec{g}(\mathcal{S})\cup\vec{g}(\mathcal{C}_3)\)</span>, not only splitting.</li>
+<li>Numerically: every one of 219 rank 2 points had a real partner; all 80 rank <span class="arithmatex">\(\leq1\)</span> points lay in <span class="arithmatex">\(\mathcal{C}_3\)</span> (<span class="arithmatex">\((g_1, g_3, g_5)\parallel(4\sqrt{30}, 12\sqrt{5}, 15)\)</span> and <span class="arithmatex">\(\tilde{\Gamma}=0\)</span>) and had no partner, not even a complex one.</li>
+<li>The exceptional curves inside <span class="arithmatex">\(\operatorname{rank}C\leq1\)</span>: the <span class="arithmatex">\(K_1\)</span> pairs (equal <span class="arithmatex">\(T\)</span>) and splitting pairs inside <span class="arithmatex">\(\mathcal{C}_3\)</span>.</li>
+</ul>
+<p>On <span class="arithmatex">\(\mathcal{S}\)</span> both energies are the roots of the quadratic, <span class="arithmatex">\(d_2T^2+d_1T+d_0=d_2(T-T_\rho)(T-T_{\rho'})\)</span> (Vieta), unless <span class="arithmatex">\(d_2=0\)</span>.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="size-of-the-gap">Size of the gap</h3>
+<p><span class="arithmatex">\(|x+2z|\)</span> at <span class="arithmatex">\(\|\Delta\|=1\)</span>: largest on the oval, <span class="arithmatex">\(\frac{4\sqrt{2}}{3}\approx1.886\)</span> at <span class="arithmatex">\(\Delta\propto K_2\)</span>; on the branch at most <span class="arithmatex">\(\approx0.397\)</span>, and <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(K_1\)</span>. The gap shrinks linearly with <span class="arithmatex">\(\|\Delta\|\)</span>.</p>
+<h3 id="parity-symmetric-pairs">Parity symmetric pairs</h3>
+<p><span class="arithmatex">\(\Delta\propto K_2\)</span> keeps both ensembles parity symmetric (one even and one odd orbital), for all <span class="arithmatex">\(\varepsilon\)</span>. This family contains the largest gap. One of its two pairs at <span class="arithmatex">\(\|\Delta\|=1\)</span>, <span class="arithmatex">\(\Delta=\frac{2\sqrt{2}}{3}K_2\)</span>, is the <a href="../rho3_splitting_example.ipynb">splitting example</a>:</p>
+<div class="arithmatex">\[
+    \braket{\hat{T}} = 2+\frac{4\sqrt{2}-\sqrt{6}}{6}\approx2.5346 \quad\text{vs}\quad 2-\frac{4\sqrt{2}+\sqrt{6}}{6}\approx0.6489
+\]</div>
+<p>(the other one has <span class="arithmatex">\(3.3511\)</span> vs <span class="arithmatex">\(1.4654\)</span>).</p>
+<p>The other two even directions (<span class="arithmatex">\(y=0\)</span>, <span class="arithmatex">\(x/z=\frac{-3\pm\sqrt{3}}{2}\)</span>) do not give parity symmetric ensembles.</p>
+<h3 id="boundaries">Boundaries</h3>
+<ul>
+<li><span class="arithmatex">\(\|\Delta\|\to0\)</span>: <span class="arithmatex">\(\rho\)</span> and <span class="arithmatex">\(\rho'\)</span> merge, the gap closes. This is the fold of the density map.</li>
+<li><span class="arithmatex">\(\|\Delta\|=1\)</span>: one pair of orbitals is orthogonal (<span class="arithmatex">\(\theta_1=\frac{\pi}{2}\)</span>), <span class="arithmatex">\(\varepsilon_1\)</span> no longer matters.</li>
+<li>Never: a shared orbital (<span class="arithmatex">\(\det\Delta&gt;0\)</span>) or equal principal angles.</li>
+</ul>
+<h3 id="overlap-with-the-quadratic-collapse">Overlap with the quadratic collapse</h3>
+<p><span class="arithmatex">\(\mathcal{S}\cap\mathcal{C}=\mathcal{S}\cap\{d_2=0\}\)</span>, 1-dimensional (see <a href="../quadratic_collapse/#overlap-with-splitting">quadratic collapse</a>): the whole <span class="arithmatex">\(K_2\)</span> family (inside <span class="arithmatex">\(\mathcal{C}_1\)</span>) and curves inside <span class="arithmatex">\(\mathcal{C}_3\)</span>; none found in <span class="arithmatex">\(\mathcal{C}_2\)</span>.</p>
+<h2 id="sampling">Sampling</h2>
+<p>The solution is a direct sampler: pick a branch and <span class="arithmatex">\(x\)</span> (and the sign of <span class="arithmatex">\(y\)</span>) on the curve, a scale <span class="arithmatex">\(\|\Delta\|\)</span>, and <span class="arithmatex">\(\varepsilon_1, \varepsilon_2\)</span>; exclude <span class="arithmatex">\(\Delta\propto K_1\)</span> (measure zero). <a href="../split_sampler.py"><code>split_sampler.py</code></a> does this with a different curve parametrisation.</p>
+<div class="admonition danger">
+<p class="admonition-title">Measure</p>
+<p>Same open question as for the collapse: uniform in the parameters, the surface measure induced by Haar on <span class="arithmatex">\(\mathrm{Gr}(2, 4)\)</span>, or Haar conditioned on proximity. <code>sample_split</code> is uniform in neither the curve's arc length nor the induced measure.</p>
+</div>
+<h2 id="sampling_1">Sampling</h2>
+<p>Two samplers, <a href="../split_sampler.py"><code>split_sampler.py</code></a>: one that only produces splitting ensembles, one that only produces ensembles that provably do <strong>not</strong> split. Together they test the implicit polynomials of <a href="../rho3_implicit_fit.ipynb">rho3_implicit_fit.ipynb</a> separately: the first must give two kinetic energies, the second exactly one.</p>
+<h3 id="on-mathcals">On <span class="arithmatex">\(\mathcal{S}\)</span></h3>
+<p>The solution above is already a parametrisation, so there is nothing to solve and nothing to reject:</p>
+<ol>
+<li>draw <span class="arithmatex">\(y, z\)</span>, solve the cubic <span class="arithmatex">\(2x^3+6x^2z+3xz^2+24y^2z=0\)</span> for <span class="arithmatex">\(x\)</span> (a cubic in one unknown, pick a real root),</li>
+<li><span class="arithmatex">\(\Delta = xK_0+yK_1+zK_2\)</span>, rescaled to <span class="arithmatex">\(\|\Delta\|=\)</span> a random value in <span class="arithmatex">\(]0, 1]\)</span>,</li>
+<li>diagonalise <span class="arithmatex">\(\Delta\)</span>, pair the eigenvectors <span class="arithmatex">\(\vec{d}_k^\pm\)</span> of <span class="arithmatex">\(\pm a_k\)</span> and build <span class="arithmatex">\(R\)</span> with random signs <span class="arithmatex">\(\varepsilon_k\)</span>,</li>
+<li><span class="arithmatex">\(\rho=\frac{1}{2}(I+R+\Delta)\)</span>, <span class="arithmatex">\(\rho'=\frac{1}{2}(I+R-\Delta)\)</span>.</li>
+</ol>
+<p>Both energies come for free, <span class="arithmatex">\(\braket{\hat{T}}_\rho\)</span> and <span class="arithmatex">\(\braket{\hat{T}}_{\rho'}=\braket{\hat{T}}_\rho-\operatorname{tr}\Delta\hat{T}\)</span>.</p>
+<h3 id="away-from-mathcals">Away from <span class="arithmatex">\(\mathcal{S}\)</span></h3>
+<p>Here the task is the opposite: draw <span class="arithmatex">\(\rho\)</span> from the usual uniform ensembles, but keep only those that are at least some distance <span class="arithmatex">\(\delta\)</span> away from <em>every</em> splitting ensemble. Since <span class="arithmatex">\(\mathcal{S}\)</span> is 2-dimensional, "not exactly on it" is automatic and worthless — a sample could still sit <span class="arithmatex">\(10^{-6}\)</span> next to it, where the two energies are indistinguishable.</p>
+<h4 id="the-partner-equation">The partner equation</h4>
+<p><span class="arithmatex">\(\rho'=\rho-\Delta\)</span> is a valid ensemble iff</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        \rho-\Delta &amp;= (\rho-\Delta)^2 &amp;&amp;\mid \text{expand} \
+        \rho-\Delta &amp;= \rho^2-\rho\Delta-\Delta\rho+\Delta^2 &amp;&amp;\mid \rho^2=\rho \
+        0 &amp;= \Delta^2+\Delta-\rho\Delta-\Delta\rho =: F_\rho(\Delta)
+    \end{aligned}
+\]</div>
+<p>(<span class="arithmatex">\(\operatorname{tr}\rho'=2\)</span> is automatic for <span class="arithmatex">\(\Delta\in\ker\vec{g}\)</span>). So</p>
+<div class="arithmatex">\[
+    \rho\in\mathcal{S} \quad\Leftrightarrow\quad F_\rho(\Delta)=0 \ \text{for some} \ \Delta\in\ker\vec{g}, \ \Delta\neq0
+\]</div>
+<h4 id="the-residual-is-a-distance">The residual is a distance</h4>
+<p><span class="arithmatex">\(F_\rho(\Delta)\)</span> is not just a yes/no test — how badly it fails bounds how far away <span class="arithmatex">\(\mathcal{S}\)</span> is. Let <span class="arithmatex">\(\sigma\in\mathcal{S}\)</span> be <em>any</em> splitting ensemble, with partner difference <span class="arithmatex">\(\Delta_\sigma\)</span>, and let <span class="arithmatex">\(E=\sigma-\rho\)</span>. Only the two middle terms of <span class="arithmatex">\(F\)</span> depend on the ensemble, and they are linear in it:</p>
+<div class="arithmatex">\[
+    F_\rho(\Delta)-F_\sigma(\Delta) = (\sigma-\rho)\Delta+\Delta(\sigma-\rho) = E\Delta+\Delta E
+\]</div>
+<p>Insert <span class="arithmatex">\(\Delta=\Delta_\sigma\)</span>, where <span class="arithmatex">\(F_\sigma(\Delta_\sigma)=0\)</span>:</p>
+<div class="arithmatex">\[
+    \begin{aligned}
+        \|F_\rho(\Delta_\sigma)\|_F &amp;= \|E\Delta_\sigma+\Delta_\sigma E\|_F &amp;&amp;\mid \|AB\|_F\leq\|A\|\|B\|_F \
+        \|F_\rho(\Delta_\sigma)\|_F &amp;\leq 2\|E\|\|\Delta_\sigma\|_F &amp;&amp;\mid \div \ 2\|\Delta_\sigma\|_F \
+        \|\sigma-\rho\| &amp;\geq \frac{\|F_\rho(\Delta_\sigma)\|_F}{2\|\Delta_\sigma\|_F} \geq \min_{\Delta\neq0}\frac{\|F_\rho(\Delta)\|_F}{2\|\Delta\|_F} =: m(\rho)
+    \end{aligned}
+\]</div>
+<p><span class="arithmatex">\(\sigma\)</span> was arbitrary, so <strong>no splitting ensemble is closer to <span class="arithmatex">\(\rho\)</span> than <span class="arithmatex">\(m(\rho)\)</span></strong> — and <span class="arithmatex">\(m\)</span> needs no knowledge of <span class="arithmatex">\(\mathcal{S}\)</span>, only of <span class="arithmatex">\(\rho\)</span>. Keeping the draws with <span class="arithmatex">\(m(\rho)\geq\delta\)</span> gives the sampler.</p>
+<h4 id="computing-m">Computing <span class="arithmatex">\(m\)</span></h4>
+<p>Split <span class="arithmatex">\(\Delta=s\hat{\Delta}\)</span> into a scale <span class="arithmatex">\(s\)</span> and a direction <span class="arithmatex">\(\|\hat{\Delta}\|_F=1\)</span>. <span class="arithmatex">\(F\)</span> is quadratic with no constant term, so one factor of <span class="arithmatex">\(s\)</span> cancels:</p>
+<div class="arithmatex">\[
+    \frac{\|F_\rho(s\hat{\Delta})\|_F}{2\|s\hat{\Delta}\|_F}
+    = \frac{\|s^2A+sL\|_F}{2|s|} = \frac{\|sA+L\|_F}{2}, \qquad
+    A := \hat{\Delta}^2, \quad L := \hat{\Delta}-\rho\hat{\Delta}-\hat{\Delta}\rho
+\]</div>
+<p>Minimising over the scale alone is the closest point of a line to the origin, exactly as in <a href="../some_algebra/">Some Algebra</a>: the minimum is the part of <span class="arithmatex">\(L\)</span> perpendicular to <span class="arithmatex">\(A\)</span>,</p>
+<div class="arithmatex">\[
+    \min_s\|sA+L\|_F = \left\|L-\frac{\left\langle A, L\right\rangle}{\left\langle A, A\right\rangle}A\right\|_F
+    \qquad\text{at}\qquad s=-\frac{\left\langle A, L\right\rangle}{\left\langle A, A\right\rangle}
+\]</div>
+<p>What is left is a minimisation over the <em>direction</em> only — three kernel coordinates up to scale — which is a small compact search done numerically (multistart plus Gauss-Newton).</p>
+<div class="admonition note">
+<p class="admonition-title">Why the bound is not the exact distance</p>
+<p><span class="arithmatex">\(m\)</span> is a lower bound, measured at roughly <span class="arithmatex">\(0.3\)</span> of the true distance, because <span class="arithmatex">\(\|AB\|_F\leq\|A\|\|B\|_F\)</span> is only an equality in special positions. That is the safe direction: <span class="arithmatex">\(\delta\)</span> never promises more than it delivers. <span class="arithmatex">\(m=0\)</span> exactly on <span class="arithmatex">\(\mathcal{S}\)</span>, where <span class="arithmatex">\(\hat{\Delta}\)</span> is the true partner direction and <span class="arithmatex">\(L=-sA\)</span>.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Complex partners and the collapse set</p>
+<p>Two caveats:</p>
+<ul>
+<li><span class="arithmatex">\(\hat{\Delta}\)</span> is minimised over <em>complex</em> directions. Some densities have a partner that is a complex solution of <span class="arithmatex">\(F_\rho(\Delta)=0\)</span>; the four Cramer picks collapse there too, so those ensembles are excluded as well. Excluding more is safe.</li>
+<li><span class="arithmatex">\(m\)</span> does <strong>not</strong> see the quadratic collapse set <span class="arithmatex">\(\mathcal{C}\)</span> of <a href="../quadratic_collapse/">Quadratic Collapse</a>, which has no partner at all: on the parity slice <span class="arithmatex">\(X=0\)</span> the bound has median <span class="arithmatex">\(0.10\)</span>, i.e. those ensembles pass as "far from splitting". They are: <span class="arithmatex">\(T\)</span> is unique there. Only the quadratic dies, and <span class="arithmatex">\(g_1=g_3=g_5=0\)</span> detects that exactly, without a distance.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Sebastian Gössl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/goessl/" target="_blank" rel="noopener" title="goessl on Github" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://instagram.com/lordgoessl/" target="_blank" rel="noopener" title="lordgoessl on Instagram" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

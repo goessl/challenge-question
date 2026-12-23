@@ -2,126 +2,210 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://goessl.github.io/challenge-question/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/challenge/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/challenge_question/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/conventions/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/further_readings/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/immediate_deductions/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/mathematics_and_quantum_mechanics_basics/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/single_particle/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/any_wavefunctions/approach/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/any_wavefunctions/counter_example/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/any_wavefunctions/discussion/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/any_wavefunctions/explicit_construction/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/any_wavefunctions/schroedinger/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/any_wavefunctions/whole_solution_set/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/complex/single_particle/</loc>
-         <lastmod>2026-09-19</lastmod>
-    </url>
-    <url>
-         <loc>https://goessl.github.io/challenge-question/complex/whole_solution_set/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/cq/cq/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/cq/numeric/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/cq/pythonic/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/cq/symbolic/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/choosing_a_basis/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_0/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/roadmap/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/algorithm/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/discussion/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/implicit_polynomials/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/kinetic_energy/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/one_complex_orbital/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/pauli_test/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/root_flipping/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/any_degree/splitting/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_1/explicit_example/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_1/full_occupation/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_2/explicit_example/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_2/orthonormal_complement/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_3/actually_degree_2_again_first/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_3/degree_3_-_almost_all_solutions/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_3/quadratic_collapse/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_3/some_algebra/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_3/t_splitting/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/degree_3/the_solution/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/products/density_vector/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/products/even_better_product/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/going_vectorial/products/fitting_a_density/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/products/oh_look_a_polynomial/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
     </url>
     <url>
          <loc>https://goessl.github.io/challenge-question/going_vectorial/products/series_representation_where_there_shouldnt_be_one/</loc>
-         <lastmod>2026-09-19</lastmod>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/discussion/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/single_particle_again/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/squiggly_definitions/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/squiggly_relations/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density/kinetic_energy/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density/preimage/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density_and_orthonormality/closed_curves/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density_and_orthonormality/explicit_construction/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density_and_orthonormality/kinetic_energy/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density_and_orthonormality/non_uniqueness/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/density_and_orthonormality/preimage/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/orthonormality/preimage/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/schroedinger/ground_state/</loc>
+         <lastmod>2026-12-23</lastmod>
+    </url>
+    <url>
+         <loc>https://goessl.github.io/challenge-question/preimage/schroedinger/preimage/</loc>
+         <lastmod>2026-12-23</lastmod>
     </url>
 </urlset>
